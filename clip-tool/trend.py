@@ -88,7 +88,7 @@ def main():
         w = csv.DictWriter(f, rows[0])
         w.writeheader()
         # Excelで数式として実行されないようにする
-        w.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+-@" else v
+        w.writerows({k: "'" + v if isinstance(v, str) and v.startswith(tuple("=+-@")) else v
                      for k, v in r.items()} for r in rows)
     for word in a.words:
         g = [r for r in rows if r["ジャンル"] == word]
