@@ -1,2 +1,4 @@
 faster-whisper==1.2.1
 budoux==0.7.0
+# newer PyAV breaks faster-whisper 1.2.1
+av==16.1.0
