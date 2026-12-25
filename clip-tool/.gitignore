@@ -1,0 +1,10 @@
+# 依頼主の素材や書き出した動画を公開リポジトリに入れないため、
+# ツール本体以外はすべて無視する
+*
+!.gitignore
+!.gitattributes
+!README.md
+!clip.py
+!clip.bat
+!setup.bat
+!requirements.txt
