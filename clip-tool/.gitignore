@@ -5,6 +5,7 @@
 !.gitattributes
 !README.md
 !clip.py
+!trend.py
 !clip.bat
 !setup.bat
 !requirements.txt
