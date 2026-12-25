@@ -55,6 +55,25 @@ def clock(sec):
 
 
 # ---------- 1. 文字起こし ----------
+def split_sentences(segments):
+    """長い塊を、句点か0.6秒以上の間で分ける。切る位置を細かく選べるようにするため。"""
+    result = []
+    for s in segments:
+        group = []
+        for w in s["words"]:
+            if group and (group[-1]["text"].strip()[-1:] in tuple("。？！?!")
+                          or w["start"] - group[-1]["end"] > 0.6):
+                result.append(group)
+                group = []
+            group.append(w)
+        if group:
+            result.append(group)
+        elif s["text"]:
+            result.append([s])
+    return [{"start": g[0]["start"], "end": g[-1]["end"],
+             "text": "".join(w["text"] for w in g).strip(), "words": g} for g in result]
+
+
 def transcribe(video, out, model_name, device):
     path = out / "transcript.json"
     if path.exists():
@@ -77,6 +96,7 @@ def transcribe(video, out, model_name, device):
     print()
     if not segments:
         sys.exit("音声から言葉を見つけられませんでした。")
+    segments = split_sentences(segments)
     save_json(path, segments)
     return segments
 
